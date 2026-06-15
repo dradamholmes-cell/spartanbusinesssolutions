@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spartan Business Solutions</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #121214;
+      --surface:   #18181c;
+      --surface2:  #1e1e24;
+      --border:    #2a2a32;
+      --cyan:      #00F2FE;
+      --cyan-dim:  #008fa0;
+      --cyan-glow: rgba(0, 242, 254, 0.12);
+      --crimson:   #9B1C1C;
+      --crimson-h: #b52222;
+      --text:      #E2E8F0;
+      --muted:     #7a8494;
+      --max:       880px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 18, 20, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    nav .inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-logo-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+    .nav-logo-text span { color: var(--cyan); }
+    nav .links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.83rem;
+      letter-spacing: 0.04em;
+      margin-left: 2rem;
+      transition: color 0.2s;
+    }
+    nav .links a:hover { color: var(--cyan); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .inner { max-width: var(--max); margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 5rem 2rem 6rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* subtle radial glow behind hero */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(0,242,254,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Logo image placeholder */
+    .hero-logo {
+      display: block;
+      margin: 0 auto 2.5rem;
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+    }
+    /* shown only when logo.png is missing */
+    .hero-logo-fallback {
+      display: none;
+      margin: 0 auto 2.5rem;
+      width: 140px;
+      height: 140px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-logo-fallback svg { opacity: 0.35; }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--text);
+    }
+    h1 .word-spartan { color: #fff; }
+    .tagline {
+      margin-top: 0.85rem;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--cyan);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .hero-desc {
+      margin: 1.75rem auto 0;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 0.85rem 2.4rem;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      box-shadow: 0 4px 24px rgba(155, 28, 28, 0.35);
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    .cta:hover {
+      background: var(--crimson-h);
+      box-shadow: 0 6px 32px rgba(155, 28, 28, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ── DIVIDER ── */
+    .rule {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--surface); }
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      color: var(--cyan-dim);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.4rem;
+      margin-top: 3rem;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      border-color: var(--cyan-dim);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 242, 254, 0.08);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--cyan-glow);
+      border: 1px solid rgba(0,242,254,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+      font-size: 1.2rem;
+    }
+    .card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.55rem;
+    }
+    .card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact .inner { max-width: 560px; }
+    #contact p {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .email-link {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--cyan-dim);
+      border-radius: 4px;
+      color: var(--cyan);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .email-link:hover {
+      background: var(--cyan-glow);
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,242,254,0.12);
+    }
+
+    /* ── PRIVACY ── */
+    #privacy {
+      background: var(--surface);
+      padding: 4.5rem 2rem;
+    }
+    #privacy h2 { font-size: 1.15rem; margin-bottom: 1.75rem; }
+    #privacy p {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 1.1rem;
+      max-width: 720px;
+    }
+    #privacy strong { color: var(--text); }
+    #privacy a { color: var(--cyan); text-decoration: none; }
+    #privacy a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    footer span { color: var(--cyan-dim); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="inner">
+      <a class="nav-logo" href="#hero">
+        <img src="logo.png" alt="Spartan Business Solutions logo"
+             onerror="this.style.display='none'" />
+        <span class="nav-logo-text">Spartan <span>Business Solutions</span></span>
+      </a>
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="inner">
+
+      <!-- Logo image — place logo.png in the same folder as this file -->
+      <img
+        class="hero-logo"
+        src="logo.png"
+        alt="Spartan Business Solutions"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+      />
+      <!-- Shown only if logo.png is missing -->
+      <div id="logo-fallback" class="hero-logo-fallback">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="1.5">
+          <path d="M12 2L3 6v6c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V6L12 2z"/>
+        </svg>
+        logo.png
+      </div>
+
+      <h1><span class="word-spartan">Spartan</span> Business Solutions</h1>
+      <div class="tagline">Smarter Leads. Real Results.</div>
+      <p class="hero-desc">
+        We build AI-powered lead generation systems for local service businesses.
+        Our automated pipelines capture, qualify, and deliver ready-to-close leads
+        directly to your phone in real time.
+      </p>
+      <a class="cta" href="#contact">Get in Touch</a>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="inner">
+      <div class="section-label">What We Do</div>
+      <h2>Built for Local Service Businesses</h2>
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>AI SMS Lead Qualification</h3>
+          <p>Instant two-way SMS conversations that screen inbound leads 24/7 — so you only talk to prospects who are ready to buy.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <h3>Automated Appointment Setting</h3>
+          <p>From first contact to confirmed booking without lifting a finger. Our system handles follow-ups, reminders, and reschedules automatically.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Performance-Based Partnership Model</h3>
+          <p>We don't charge retainers. We grow when you grow — our fees are tied directly to the results we deliver.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="inner">
+      <div class="section-label">Contact</div>
+      <h2>Ready to Fill Your Pipeline?</h2>
+      <p>Reach out and we'll show you exactly how the system works for your type of business — no commitment required.</p>
+      <a class="email-link" href="mailto:spartanbizsolutions@gmail.com">
+        spartanbizsolutions@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy">
+    <div class="inner">
+      <div class="section-label">Legal</div>
+      <h2>Privacy Policy</h2>
+
+      <p><strong>Information We Collect</strong><br />
+      We collect contact information — including name, phone number, and inquiry details — submitted through our SMS lead qualification system for the sole purpose of service qualification and follow-up.</p>
+
+      <p><strong>How We Use Your Information</strong><br />
+      Your information is used to qualify your service inquiry and connect you with the appropriate local business partner. We do not use your data for marketing unrelated to your original request.</p>
+
+      <p><strong>Data Sharing</strong><br />
+      We do not sell, rent, or share your personal data with third parties for their own marketing purposes. Data may be shared only with the specific business partner responding to your inquiry.</p>
+
+      <p><strong>SMS Opt-Out</strong><br />
+      You may opt out of SMS communications at any time by replying <strong>STOP</strong> to any message you receive. You will receive one final confirmation message and no further contact.</p>
+
+      <p><strong>Data Retention</strong><br />
+      We retain contact records only as long as necessary to fulfill the service request or as required by applicable law.</p>
+
+      <p><strong>Contact</strong><br />
+      Questions about this policy? Email us at
+      <a href="mailto:spartanbizsolutions@gmail.com">spartanbizsolutions@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 <span>Spartan Business Solutions</span>. All rights reserved.
+  </footer>
+
+</body>
+</html>
